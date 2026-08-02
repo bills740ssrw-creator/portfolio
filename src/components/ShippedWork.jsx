@@ -50,6 +50,30 @@ export default function ShippedWork() {
             result="The site serves as the shop&apos;s primary digital presence. The video hero loads fast thanks to careful compression and lazy initialization. Scroll-synced video creates an immersive brand feel that static competitors&apos; pages lack."
             link="https://omjuice.in"
           />
+
+          <WorkCard
+            spec="SPEC-03"
+            status="Live · Hosanna Studio"
+            title="Hosanna Studio"
+            subtitle="Creative design studio website"
+            image="./hosanna.jpg"
+            problem="Hosanna Studio — a brand design studio — needed a site that felt like their portfolio work: minimal, gallery-focused, and confident enough to convert visitors into clients without a wordy sales pitch."
+            build="Built a clean single-page experience with a bold typographic hero, a masonry-style work gallery, and tight service breakdown. Mobile-first, fast-loading, with subtle scroll-reveal motion that keeps attention on the work itself."
+            result="A live, client-ready site that lets the studio&apos;s work speak first. Serves as their digital portfolio and primary point of contact for new project inquiries."
+            link="https://bills740ssrw-creator.github.io/hosanna-studio/"
+          />
+
+          <WorkCard
+            spec="SPEC-04"
+            status="Live · MAISON"
+            title="MAISON"
+            subtitle="Luxury gifting e-commerce"
+            image="./maison.jpg"
+            problem="MAISON — a luxury gifting brand — needed an online store that justified premium pricing. A generic template would kill the experience; they needed custom design, a curated catalog, and a checkout flow that felt as considered as the products."
+            build="Full custom e-commerce build: luxury editorial design with refined typography, a six-product curated catalog, cart drawer, and checkout flow. Bespoke gifting section, corporate gifting landing, and scroll-reveal animations throughout."
+            result="A live store that positions the brand as a premium gifting house. Product catalog and pricing are fully client-editable, ready for orders."
+            link="https://bills740ssrw-creator.github.io/maison-gifting/"
+          />
         </div>
       </div>
     </section>
