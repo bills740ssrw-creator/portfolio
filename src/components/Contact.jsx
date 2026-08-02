@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const PHONE = '9180592241020';
+const PHONE = '918059224102';
 
 export default function Contact() {
   const headingRef = useRef(null);

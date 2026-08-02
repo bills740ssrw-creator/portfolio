@@ -13,8 +13,8 @@ export default function Footer() {
             </div>
             <div>
               <span className="font-mono text-green-400 mr-2">Mobile:</span>
-              <a href="https://wa.me/9180592241020" target="_blank" rel="noopener noreferrer" className="text-slate-200 hover:text-green-300 transition-colors font-mono">
-                +91 80592241020
+              <a href="https://wa.me/918059224102" target="_blank" rel="noopener noreferrer" className="text-slate-200 hover:text-green-300 transition-colors font-mono">
+                +91 8059224102
               </a>
             </div>
           </div>
