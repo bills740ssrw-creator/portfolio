@@ -22,7 +22,9 @@ npm run preview  # preview the build
 npm run lint     # oxlint
 ```
 
-The site deploys to GitHub Pages from `dist/` through `.github/workflows/deploy.yml`.
+Live on Vercel: https://deepanshu-site.vercel.app
+
+The site also deploys to GitHub Pages from `dist/` through `.github/workflows/deploy.yml`.
 
 ## Editing content
 
