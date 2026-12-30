@@ -1,16 +1,41 @@
-# React + Vite
+# Deepanshu — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A minimal, motion-led portfolio for Deepanshu, an independent developer in Rewari, India.
 
-Currently, two official plugins are available:
+- Interactive 3D project carousel in the hero (Three.js, drag or use arrow buttons)
+- Real screenshots of live projects
+- An 8-second 3D motion loop rendered from code (`public/media/motion-loop.mp4`)
+- Selected work, more live work, and a short lab list
+- Direct email and WhatsApp contact
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+React 19, Vite 8, Three.js. Fonts are Bricolage Grotesque and Manrope from Google Fonts.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Commands
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build in dist/
+npm run preview  # preview the build
+npm run lint     # oxlint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The site deploys to GitHub Pages from `dist/` through `.github/workflows/deploy.yml`.
+
+## Editing content
+
+Project titles, links, screenshots, and service copy live in `src/data/projects.js`.
+Screenshots are in `public/shots/`. Contact details are in the `contact` export of the same data file.
+
+## Regenerating the motion loop
+
+`scripts/motion-scene.html` holds the Three.js scene. `scripts/render-motion.mjs` renders 192 frames in headless Edge and encodes them with ffmpeg:
+
+```bash
+node scripts/render-motion.mjs        # writes motion-loop.mp4 and motion-poster.jpg
+node scripts/render-motion.mjs --still
+```
+
+Requires ffmpeg on PATH and `playwright-core`. Set `EDGE_PATH` if Edge is installed somewhere other than the default Windows path. The script also falls back to a normal Playwright browser when available.

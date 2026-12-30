@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Motion loop renderer</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #f1eee6; overflow: hidden; }
+      #stage { position: fixed; inset: 0; width: 1280px; height: 720px; background: #f1eee6; }
+      canvas { display: block; width: 100%; height: 100%; }
+      .grain {
+        position: absolute; inset: 0; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+      }
+      .vignette {
+        position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60, 45, 25, 0.1) 100%);
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="stage">
+      <div class="vignette"></div>
+      <div class="grain"></div>
+    </div>
+    <script type="module">
+      import * as THREE from 'three';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+      const DURATION = 8;
+      const stage = document.getElementById('stage');
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1280, 720);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.94;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      stage.prepend(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, 1280 / 720, 0.1, 60);
+      camera.position.set(0, 0.35, 7.8);
+      camera.lookAt(0, -0.05, 0);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 0.85;
+
+      const hemi = new THREE.HemisphereLight(0xfffaf0, 0xb9ad98, 0.7);
+      scene.add(hemi);
+      const key = new THREE.DirectionalLight(0xfff4e2, 2.4);
+      key.position.set(-3.5, 5.5, 4.5);
+      key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048);
+      key.shadow.camera.left = -6;
+      key.shadow.camera.right = 6;
+      key.shadow.camera.top = 6;
+      key.shadow.camera.bottom = -6;
+      key.shadow.camera.near = 0.5;
+      key.shadow.camera.far = 20;
+      key.shadow.radius = 6;
+      key.shadow.bias = -0.0008;
+      scene.add(key);
+      const rim = new THREE.PointLight(0xff5a24, 18, 14, 2);
+      rim.position.set(3.4, -0.5, 3.2);
+      scene.add(rim);
+
+      const paper = new THREE.Color('#f1eee6');
+      const ink = new THREE.Color('#191713');
+      const vermilion = new THREE.Color('#ff3a0a');
+
+      // Glossy vermilion torus knot: the hero object.
+      const knotMat = new THREE.MeshPhysicalMaterial({
+        color: vermilion,
+        roughness: 0.22,
+        metalness: 0.3,
+        clearcoat: 1,
+        clearcoatRoughness: 0.12,
+        envMapIntensity: 1.05,
+      });
+      const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.02, 0.3, 260, 36, 2, 3), knotMat);
+      knot.position.set(0.95, 0.12, 0);
+      knot.castShadow = true;
+      scene.add(knot);
+
+      // Matte ink sphere.
+      const inkMat = new THREE.MeshPhysicalMaterial({
+        color: ink,
+        roughness: 0.62,
+        metalness: 0.05,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.5,
+      });
+      const inkBall = new THREE.Mesh(new THREE.SphereGeometry(0.64, 64, 48), inkMat);
+      inkBall.position.set(-2.05, -0.82, 0.35);
+      inkBall.castShadow = true;
+      scene.add(inkBall);
+
+      // Thin polished chrome ring behind the composition.
+      const chromeMat = new THREE.MeshStandardMaterial({
+        color: 0xf4f0e8,
+        roughness: 0.07,
+        metalness: 1,
+        envMapIntensity: 1.35,
+      });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.034, 24, 220), chromeMat);
+      ring.position.set(-0.25, 0.28, -0.9);
+      ring.rotation.set(1.28, 0.24, 0.32);
+      ring.castShadow = true;
+      scene.add(ring);
+
+      // A second, very thin orbit line.
+      const orbitLine = new THREE.Mesh(new THREE.TorusGeometry(1.92, 0.014, 12, 180), inkMat);
+      orbitLine.position.set(0.95, 0.12, 0);
+      orbitLine.rotation.set(1.15, 0.1, -0.35);
+      scene.add(orbitLine);
+
+      const chromeBall = new THREE.Mesh(new THREE.SphereGeometry(0.17, 48, 32), chromeMat);
+      chromeBall.castShadow = true;
+      scene.add(chromeBall);
+
+      const smallOrange = new THREE.Mesh(new THREE.SphereGeometry(0.13, 40, 28), knotMat);
+      smallOrange.position.set(-2.34, 1.32, -0.4);
+      smallOrange.castShadow = true;
+      scene.add(smallOrange);
+
+      const tinyChrome = new THREE.Mesh(new THREE.SphereGeometry(0.11, 40, 28), chromeMat);
+      tinyChrome.position.set(2.62, -1.18, 0.9);
+      tinyChrome.castShadow = true;
+      scene.add(tinyChrome);
+
+      // Soft contact shadow catcher.
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(30, 30),
+        new THREE.ShadowMaterial({ color: 0x3b2d18, opacity: 0.17 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -1.62;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      function renderAt(time) {
+        const t = ((time % DURATION) + DURATION) % DURATION;
+        const phase = (t / DURATION) * Math.PI * 2;
+
+        knot.rotation.y = phase;
+        knot.rotation.x = 0.3 + Math.sin(phase) * 0.14;
+        knot.rotation.z = 0.16 + Math.cos(phase) * 0.08;
+        knot.position.y = 0.12 + Math.sin(phase * 2) * 0.045;
+
+        inkBall.position.y = -0.82 + Math.sin(phase + 0.7) * 0.055;
+        inkBall.rotation.y = phase;
+
+        ring.rotation.z = 0.32 + phase;
+        ring.position.y = 0.28 + Math.sin(phase) * 0.06;
+
+        orbitLine.rotation.z = -0.35 + phase;
+        chromeBall.position.set(
+          0.95 + Math.cos(phase + 0.6) * 2.1,
+          0.12 + Math.sin(phase + 0.6) * 0.72,
+          0.75 + Math.sin(phase + 0.6) * 0.75
+        );
+        smallOrange.position.y = 1.32 + Math.sin(phase + 1.4) * 0.09;
+        smallOrange.position.x = -2.34 + Math.cos(phase + 1.4) * 0.07;
+        tinyChrome.position.y = -1.18 + Math.sin(phase * 2 + 0.5) * 0.07;
+
+        camera.position.x = Math.sin(phase) * 0.22;
+        camera.position.y = 0.35 + Math.cos(phase) * 0.1;
+        camera.lookAt(0, -0.05, 0);
+
+        renderer.render(scene, camera);
+      }
+
+      window.renderAt = renderAt;
+      window.MOTION_DURATION = DURATION;
+      renderAt(0);
+      window.__motionReady = true;
+    </script>
+  </body>
+</html>

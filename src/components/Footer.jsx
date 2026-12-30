@@ -1,30 +1,56 @@
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Spark } from './Icons';
+
+const LINKS = [
+  { href: '#work', label: 'Work' },
+  { href: '#motion', label: 'Motion' },
+  { href: '#about', label: 'About' },
+  { href: '#contact', label: 'Contact' },
+];
+
 export default function Footer() {
+  const [time, setTime] = useState('');
+
+  useEffect(() => {
+    const format = () => {
+      try {
+        return new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        }).format(new Date());
+      } catch {
+        return '';
+      }
+    };
+    const update = () => setTime(format());
+    update();
+    const id = setInterval(update, 30000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <footer>
-      <div className="border-t border-green-600/20 py-6 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <p className="font-mono text-green-400 text-xs tracking-widest uppercase mb-3 text-center font-bold">Contact</p>
-          <div className="flex flex-col items-center gap-1 text-sm font-semibold">
-            <div>
-              <span className="font-mono text-green-400 mr-2">Email:</span>
-              <a href="mailto:deepanshu.masum@gmail.com" className="text-slate-200 hover:text-green-300 transition-colors font-mono">
-                deepanshu.masum@gmail.com
-              </a>
-            </div>
-            <div>
-              <span className="font-mono text-green-400 mr-2">Mobile:</span>
-              <a href="https://wa.me/918059224102" target="_blank" rel="noopener noreferrer" className="text-slate-200 hover:text-green-300 transition-colors font-mono">
-                +91 8059224102
-              </a>
-            </div>
-          </div>
+    <footer className="footer">
+      <div className="wrap footer__inner">
+        <div className="footer__brand">
+          <a className="brand brand--light" href="#top" aria-label="Deepanshu, back to top">
+            <span className="brand__mark" aria-hidden="true"><Spark size={13} /></span>
+            <span>Deepanshu</span>
+          </a>
+          <p>Independent developer · Rewari, India</p>
         </div>
-      </div>
-      <div className="border-t border-green-600/20 py-6 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-mono text-xs text-green-600 font-semibold">Deepanshu</p>
-          <p className="font-mono text-xs text-green-600 font-semibold">Rewari · Haryana · India</p>
-          <p className="font-mono text-xs text-green-600/40 font-semibold">MMXXVI</p>
+
+        <nav className="footer__nav" aria-label="Footer">
+          {LINKS.map((link) => (
+            <a key={link.href} href={link.href}>{link.label}</a>
+          ))}
+        </nav>
+
+        <div className="footer__meta">
+          <span className="footer__time">Rewari · {time || '--:--'} IST</span>
+          <a className="footer__top" href="#top">Back to top <ArrowUpRight size={14} /></a>
+          <span>© 2026 Deepanshu</span>
         </div>
       </div>
     </footer>
