@@ -539,36 +539,8 @@ button {
   padding-block: clamp(0.75rem, 2vw, 1.5rem);
 }
 
-.hero__eyebrow {
-  gap: 0.7rem;
-}
-
-.status-dot {
-  position: relative;
-  flex-shrink: 0;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--accent-deep);
-}
-
-.status-dot::after {
-  content: "";
-  position: absolute;
-  inset: -0.3rem;
-  border: 1px solid var(--accent-deep);
-  border-radius: 50%;
-  opacity: 0.4;
-  animation: ping 2.4s var(--ease-out) infinite;
-}
-
-@keyframes ping {
-  0% { transform: scale(0.6); opacity: 0.65; }
-  70%, 100% { transform: scale(1.55); opacity: 0; }
-}
-
 .hero__title {
-  margin-top: clamp(1.3rem, 2.2vw, 2rem);
+  margin-top: 0;
   font-family: var(--font-display);
   font-weight: 780;
   font-size: clamp(3.55rem, 6.7vw, 7rem);
@@ -1805,10 +1777,6 @@ button {
   .marquee__item {
     white-space: normal;
     padding-block: 0.4rem;
-  }
-
-  .status-dot::after {
-    display: none;
   }
 
   .contact__spark {

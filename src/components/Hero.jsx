@@ -12,11 +12,6 @@ export default function Hero({ projects }) {
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="hero__inner wrap">
         <div className="hero__copy">
-          <p className="eyebrow hero__eyebrow hero-rise">
-            <span className="status-dot" aria-hidden="true" />
-            Independent developer · Rewari, India
-          </p>
-
           <h1 id="hero-title" className="hero__title">
             <span className="hero__line"><span>Websites</span></span>
             <span className="hero__line hero__line--delay"><span>that <em>move.</em></span></span>
